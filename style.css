@@ -1,0 +1,83 @@
+body {
+    font-family: 'Brush Script MT', cursive; /* Fuente romántica */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background: linear-gradient(to bottom, #ff99cc, #ffdde1); /* Fondo romántico */
+    overflow: hidden; /* Ocultar el desbordamiento para la animación de corazones */
+}
+
+.container {
+    text-align: center;
+    width: 500px;
+    height: 500px;
+}
+
+.tulips {
+    max-width: 300px;
+    height: auto;
+    transition: opacity 1s ease-in-out;
+}
+
+.phrase {
+    font-size: 3em; /* Frase más grande */
+    margin-top: 20px;
+    transition: opacity 1s ease-in-out, transform 0.5s ease-in-out; /* Transición para la animación */
+    transform: scale(0.5); /* Inicialmente más pequeña */
+    color: #e44d26; /* Color rojo anaranjado */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); /* Sombra para resaltar */
+}
+
+.hidden {
+    opacity: 0;
+}
+
+.visible {
+    opacity: 1;
+    transform: scale(1); /* Tamaño normal al aparecer */
+}
+
+/* Animación de corazones */
+body::before,
+body::after {
+    content: '';
+    position: fixed;
+    width: 50px;
+    height: 50px;
+    background: url('heart.png') no-repeat; /* Reemplaza con tu imagen de corazón */
+    background-size: cover;
+    z-index: -1;
+    animation: floatHeart 10s linear infinite;
+    opacity: 0;
+}
+
+body::before {
+    left: 10%;
+    top: -10%;
+    animation-delay: 2s;
+}
+
+body::after {
+    right: 20%;
+    bottom: -10%;
+    animation-delay: 5s;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(120vh) rotate(360deg);
+        opacity: 0;
+    }
+}
